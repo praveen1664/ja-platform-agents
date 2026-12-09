@@ -14,11 +14,11 @@
   },
   "dependencies": {
     "@jas/core": "workspace:*",
-    "@slack/bolt": "^5.0.0",
-    "ai": "^7.0.65"
+    "@slack/bolt": "^5.2.0",
+    "ai": "^7.1.1"
   },
   "devDependencies": {
-    "vitest": "^4.1.10",
-    "@types/node": "^26.2.0"
+    "vitest": "^5.1.2",
+    "@types/node": "^26.6.11"
   }
 }
