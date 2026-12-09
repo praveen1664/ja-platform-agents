@@ -13,13 +13,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "ai": "^7.0.65",
-    "@ai-sdk/mcp": "^2.0.31",
-    "@ai-sdk/openai": "^4.0.41",
-    "@infisical/sdk": "^5.0.2"
+    "ai": "^7.1.1",
+    "@ai-sdk/mcp": "^2.0.110",
+    "@ai-sdk/openai": "^4.0.130",
+    "@infisical/sdk": "^5.3.1"
   },
   "devDependencies": {
-    "vitest": "^4.1.10",
-    "@types/node": "^26.2.0"
+    "vitest": "^5.1.2",
+    "@types/node": "^26.6.11"
   }
 }
