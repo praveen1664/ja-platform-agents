@@ -1,0 +1,25 @@
+name: Docker Build and Push
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  id-token: write
+  attestations: write
+  artifact-metadata: write
+  contents: read
+
+jobs:
+  build_simple:
+    uses: justadvancetechnology/github-workflows/.github/workflows/docker-build-push-jfrog.yaml@ca96f54d1f0d4b09a2c266b4619402d48d376103 # v2.0.2
+    with:
+      group_name: "ja"
+      image_name: "ja-platform-agents"
+      repo_name: "ja-oci-local-prod"
+      runner: "ubuntu-24.04-arm"
+      platforms: "linux/arm64"
+      push: ${{ github.event_name != 'pull_request' }}

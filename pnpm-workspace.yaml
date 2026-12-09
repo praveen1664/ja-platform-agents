@@ -1,0 +1,20 @@
+packages:
+  - "packages/*"
+
+overrides:
+  # CVE-2026-42033 et al — 11 HIGH CVEs fixed in 1.16.0, transitive via @slack/* and @infisical/sdk
+  # GHSA-gcfj-64vw-6mp9 — HIGH, proxy inherited after interceptor config cloning.
+  # Vulnerable >=1.15.2 <1.18.0, so the previous >=1.16.0 floor still resolved to
+  # a vulnerable 1.17.0 and failed the Trivy gate on every PR.
+  axios: ">=1.18.0"
+  # CVE-2026-12143 — HIGH, transitive (e.g. @slack/* / aws-sdk)
+  form-data: ">=4.0.6"
+  # CVE-2026-48779 — HIGH, transitive via ws consumers
+  ws: ">=8.21.0"
+  # CVE-2026-53571 — HIGH, dev-only (vitest's optional peer). The override alone
+  # doesn't re-pin an already-resolved optional peer, so vite is also pinned as a
+  # root devDependency to force the patched version into the tree.
+  vite: ">=8.0.16"
+  # GHSA-r28c-9q8g-f849 — HIGH, path traversal via sourceMappingURL auto-loading.
+  # Vulnerable <=8.5.17, transitive via vite.
+  postcss: ">=8.5.18"

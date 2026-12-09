@@ -1,0 +1,12 @@
+# DHI base image path — override via --build-arg DHI_NODE=<registry>/<ns>/node to
+# source from an org mirror where Docker auth is wired (see Dockerfile for details).
+ARG DHI_NODE=dhi.io/node
+FROM ${DHI_NODE}:24-alpine-dev
+
+RUN apk add --no-cache curl && \
+    npm install -g pnpm tsx
+
+WORKDIR /app
+
+# The source is mounted at runtime via volume; node_modules is in a named volume
+# so pnpm install survives container restarts.
